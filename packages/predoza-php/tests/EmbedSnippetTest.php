@@ -24,6 +24,15 @@ final class EmbedSnippetTest extends TestCase
         self::assertStringNotContainsString('integrity', $first);
     }
 
+    public function testAHubAfterAGameSharesTheOneScript(): void
+    {
+        $snippet = new EmbedSnippet();
+
+        self::assertStringContainsString('<script async', $snippet->renderHub('hb_K3v9QwLm', theme: 'dark'));
+        self::assertSame('<div data-predoza-game="sf_CDSofyqv"></div>', $snippet->render('sf_CDSofyqv'));
+        self::assertSame('<div data-predoza-hub="hb_K3v9QwLm" data-lang="pl"></div>', $snippet->hubElement('hb_K3v9QwLm', 'pl'));
+    }
+
     public function testTheElementTakesClasses(): void
     {
         self::assertSame('<div class="predoza-game mt-4" data-predoza-game="x"></div>', (new EmbedSnippet())->element('x', class: 'predoza-game mt-4'));

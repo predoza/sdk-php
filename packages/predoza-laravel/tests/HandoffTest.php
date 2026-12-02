@@ -69,6 +69,14 @@ final class HandoffTest extends TestCase
         $this->assertStringContainsString('<div data-predoza-game="sf_another1" data-lang="pl"></div>', $html);
     }
 
+    public function testTheHubComponentSharesTheScriptWithGames(): void
+    {
+        $html = Blade::render('<x-predoza-game game="sf_CDSofyqv" /> <x-predoza-hub hub="hb_K3v9QwLm" theme="dark" />');
+
+        $this->assertSame(1, substr_count($html, '<script'));
+        $this->assertStringContainsString('<div data-predoza-hub="hb_K3v9QwLm" data-lang="en" data-theme="dark"></div>', $html);
+    }
+
     public function testAttributeValuesAreNeverRunAsBlade(): void
     {
         $html = Blade::render('<x-predoza-game game="sf_x" :title="$title" />', ['title' => '{{ 7 * 7 }}']);

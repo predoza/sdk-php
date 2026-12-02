@@ -1,9 +1,12 @@
 # Changelog
 
-## 1.1.1 - 2026-12-02
+## 1.2.0 - 2026-12-02
 
+- Hubs: `EmbedSnippet::renderHub()` and `hubElement()`, `<x-predoza-hub hub="…" />` (Laravel) and
+  `{{ predoza_hub('…') }}` (Symfony). A page loads embed.js once, whatever mix of games and hubs it shows.
 - Messages, doctor output and docs name the client panel's **Auto sign-in** page and say "auto sign-in" instead of
-  "host sign-in", as the panel does. No code or protocol changes.
+  "host sign-in", as the panel does.
+- The READMEs explain which sites may show games (Integrations → Sites) and what your consent banner must cover.
 
 ## 1.1.0 - 2026-11-24
 

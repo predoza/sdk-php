@@ -17,7 +17,9 @@ Sign your Laravel site's logged-in members in to embedded Predoza games.
 - [Members](#members)
 - [Configure](#configure)
 - [Route](#route)
-- [Embed the game](#embed-the-game)
+- [Embed a game or hub](#embed-a-game-or-hub)
+- [Sites](#sites)
+- [Consent](#consent)
 - [Check your setup](#check-your-setup)
 - [Requirements](#requirements)
 
@@ -117,7 +119,7 @@ behind `auth`: guests must reach it too.
 Behind a load balancer or proxy, configure trusted proxies so the request has your site's real `https` origin. In
 `config/cors.php`, don't allow other origins on this path (Laravel's default `paths` are fine; `['*']` is not).
 
-## Embed the game
+## Embed a game or hub
 
 ```blade
 <x-predoza-game game="sf_CDSofyqv" />
@@ -132,6 +134,24 @@ Behind a load balancer or proxy, configure trusted proxies so the request has yo
 | `class` | Classes for the game's element. |
 
 The game's script is added once per page, however many games it shows.
+
+A hub takes the same attributes, with the hub's id:
+
+```blade
+<x-predoza-hub hub="hb_K3v9QwLm" />
+```
+
+## Sites
+
+Games and hubs show only on the sites listed under **Integrations → Sites** in the Predoza client panel. Any other
+site shows a short Predoza notice in place of the game, and the client panel offers to add that site. Pages on
+`http://localhost` and `http://127.0.0.1` can show games while you build, without auto sign-in.
+
+## Consent
+
+Your consent banner covers Predoza: name Predoza's analytics and session recording in the banner and in your privacy
+policy. When a visitor refuses, call `window.Predoza.setConsent(false)` (and `setConsent(true)` if they accept later).
+When the answer is known before the page loads, add `data-consent="denied"` to the element instead.
 
 ## Check your setup
 

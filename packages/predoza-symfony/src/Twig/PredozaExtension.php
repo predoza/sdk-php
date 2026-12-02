@@ -11,8 +11,8 @@ use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
 /**
- * {{ predoza_game('sf_CDSofyqv') }}: the game's element, with embed.js after the first game of the page. The game
- * follows the request's locale unless "lang" is given.
+ * {{ predoza_game('sf_CDSofyqv') }} and {{ predoza_hub('hb_K3v9QwLm') }}: the element, with embed.js after the first
+ * game or hub of the page. Both follow the request's locale unless "lang" is given.
  */
 class PredozaExtension extends AbstractExtension
 {
@@ -29,7 +29,10 @@ class PredozaExtension extends AbstractExtension
 
     public function getFunctions(): array
     {
-        return [new TwigFunction('predoza_game', $this->game(...), ['is_safe' => ['html']])];
+        return [
+            new TwigFunction('predoza_game', $this->game(...), ['is_safe' => ['html']]),
+            new TwigFunction('predoza_hub', $this->hub(...), ['is_safe' => ['html']]),
+        ];
     }
 
     /**
@@ -37,9 +40,26 @@ class PredozaExtension extends AbstractExtension
      */
     public function game(string $game, array $options = []): string
     {
+        return $this->embed('element', $game, $options);
+    }
+
+    /**
+     * @param array{lang?: string, title?: string, theme?: string, class?: string} $options
+     */
+    public function hub(string $hub, array $options = []): string
+    {
+        return $this->embed('hubElement', $hub, $options);
+    }
+
+    /**
+     * @param 'element'|'hubElement' $method
+     * @param array{lang?: string, title?: string, theme?: string, class?: string} $options
+     */
+    private function embed(string $method, string $id, array $options): string
+    {
         $request = $this->requestStack->getMainRequest();
         $snippet = new EmbedSnippet($this->urls->generate('predoza_handoff'), $this->url($this->loginUrl), $this->url($this->registerUrl), $this->scriptUrl);
-        $html = $snippet->element($game, $options['lang'] ?? $request?->getLocale(), $options['title'] ?? null, $options['theme'] ?? null, $options['class'] ?? null);
+        $html = $snippet->{$method}($id, $options['lang'] ?? $request?->getLocale(), $options['title'] ?? null, $options['theme'] ?? null, $options['class'] ?? null);
 
         if ($request === null || !$request->attributes->getBoolean(self::SCRIPT_PRINTED)) {
             $request?->attributes->set(self::SCRIPT_PRINTED, true);

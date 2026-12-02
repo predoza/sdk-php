@@ -17,7 +17,9 @@ Sign your Symfony site's logged-in members in to embedded Predoza games.
 - [Members](#members)
 - [Configure](#configure)
 - [Route](#route)
-- [Embed the game](#embed-the-game)
+- [Embed a game or hub](#embed-a-game-or-hub)
+- [Sites](#sites)
+- [Consent](#consent)
 - [Check your setup](#check-your-setup)
 - [Requirements](#requirements)
 
@@ -129,7 +131,7 @@ nelmio_cors:
 Behind a load balancer or proxy, configure `framework.trusted_proxies` so the request has your site's real `https`
 origin.
 
-## Embed the game
+## Embed a game or hub
 
 ```twig
 {{ predoza_game('sf_CDSofyqv') }}
@@ -147,6 +149,24 @@ origin.
 ```
 
 The game's script is added once per page, however many games it shows.
+
+A hub takes the same options, with the hub's id:
+
+```twig
+{{ predoza_hub('hb_K3v9QwLm') }}
+```
+
+## Sites
+
+Games and hubs show only on the sites listed under **Integrations → Sites** in the Predoza client panel. Any other
+site shows a short Predoza notice in place of the game, and the client panel offers to add that site. Pages on
+`http://localhost` and `http://127.0.0.1` can show games while you build, without auto sign-in.
+
+## Consent
+
+Your consent banner covers Predoza: name Predoza's analytics and session recording in the banner and in your privacy
+policy. When a visitor refuses, call `window.Predoza.setConsent(false)` (and `setConsent(true)` if they accept later).
+When the answer is known before the page loads, add `data-consent="denied"` to the element instead.
 
 ## Check your setup
 

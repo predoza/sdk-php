@@ -13,6 +13,7 @@ use Predoza\HostSignIn\HostSignIn;
 use Predoza\HostSignIn\MemberDirectory;
 use Predoza\Laravel\Console\DoctorCommand;
 use Predoza\Laravel\View\Game;
+use Predoza\Laravel\View\Hub;
 use RuntimeException;
 
 class PredozaServiceProvider extends ServiceProvider
@@ -59,6 +60,7 @@ class PredozaServiceProvider extends ServiceProvider
         }
 
         Blade::component('predoza-game', Game::class);
+        Blade::component('predoza-hub', Hub::class);
 
         if ($this->app->runningInConsole()) {
             $this->commands([DoctorCommand::class]);

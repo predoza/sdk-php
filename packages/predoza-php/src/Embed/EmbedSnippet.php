@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Predoza\Embed;
 
 /**
- * The HTML for a Predoza game on your page: the game's element and embed.js, which must load once per page. One
- * instance per page render; render() prints the script with the first game only.
+ * The HTML for a Predoza game or hub on your page: its element and embed.js, which must load once per page. One
+ * instance per page render; render() and renderHub() print the script with the first element only.
  */
 class EmbedSnippet
 {
@@ -29,25 +29,27 @@ class EmbedSnippet
      */
     public function render(string $game, ?string $lang = null, ?string $title = null, ?string $theme = null, ?string $class = null): string
     {
-        $html = $this->element($game, $lang, $title, $theme, $class);
+        return $this->withScript($this->element($game, $lang, $title, $theme, $class));
+    }
 
-        if (!$this->scriptPrinted) {
-            $this->scriptPrinted = true;
-            $html .= "\n" . $this->script();
-        }
-
-        return $html;
+    /**
+     * @param string|null $lang your page's language when your site has its own language switcher, e.g. "pl"
+     * @param string|null $theme "light", "dark" or "auto"
+     * @param string|null $class classes for the hub's element on your page
+     */
+    public function renderHub(string $hub, ?string $lang = null, ?string $title = null, ?string $theme = null, ?string $class = null): string
+    {
+        return $this->withScript($this->hubElement($hub, $lang, $title, $theme, $class));
     }
 
     public function element(string $game, ?string $lang = null, ?string $title = null, ?string $theme = null, ?string $class = null): string
     {
-        return '<div' . self::attributes([
-            'class' => $class,
-            'data-predoza-game' => $game,
-            'data-lang' => $lang,
-            'data-title' => $title,
-            'data-theme' => $theme,
-        ]) . '></div>';
+        return self::div('data-predoza-game', $game, $lang, $title, $theme, $class);
+    }
+
+    public function hubElement(string $hub, ?string $lang = null, ?string $title = null, ?string $theme = null, ?string $class = null): string
+    {
+        return self::div('data-predoza-hub', $hub, $lang, $title, $theme, $class);
     }
 
     public function script(): string
@@ -58,6 +60,27 @@ class EmbedSnippet
             'data-login-url' => $this->loginUrl,
             'data-register-url' => $this->registerUrl,
         ]) . '></script>';
+    }
+
+    private function withScript(string $html): string
+    {
+        if (!$this->scriptPrinted) {
+            $this->scriptPrinted = true;
+            $html .= "\n" . $this->script();
+        }
+
+        return $html;
+    }
+
+    private static function div(string $kind, string $id, ?string $lang, ?string $title, ?string $theme, ?string $class): string
+    {
+        return '<div' . self::attributes([
+            'class' => $class,
+            $kind => $id,
+            'data-lang' => $lang,
+            'data-title' => $title,
+            'data-theme' => $theme,
+        ]) . '></div>';
     }
 
     /**

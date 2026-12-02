@@ -114,6 +114,7 @@ final class HandoffTest extends WebTestCase
         self::assertSame(1, substr_count($html, '<script'));
         self::assertStringContainsString('data-auth-url="/predoza/handoff" data-login-url="/login" data-register-url="/register"', $html);
         self::assertStringContainsString('<div data-predoza-game="sf_another1" data-lang="pl"></div>', $html);
+        self::assertStringContainsString('<div data-predoza-hub="hb_K3v9QwLm" data-lang="en" data-theme="dark"></div>', $html);
     }
 
     public function testTheDoctorCommandIsRegistered(): void

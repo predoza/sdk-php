@@ -16,7 +16,9 @@ Sign your site's logged-in members in to embedded Predoza games.
 - [Site key](#site-key)
 - [Members](#members)
 - [Handoff route](#handoff-route)
-- [Embed the game](#embed-the-game)
+- [Embed a game or hub](#embed-a-game-or-hub)
+- [Sites](#sites)
+- [Consent](#consent)
 - [Check your setup](#check-your-setup)
 - [Testing](#testing)
 - [Requirements](#requirements)
@@ -149,7 +151,7 @@ $handoff = new HandoffHandler(
 
 Route `POST /predoza/handoff` to `$handoff`. The closure returns the logged-in user of the request, or `null`.
 
-## Embed the game
+## Embed a game or hub
 
 ```php
 <?php
@@ -174,6 +176,24 @@ Use one `EmbedSnippet` per page: it adds the game's script once, however many ga
 | `class` | Classes for the game's element. |
 
 `loginUrl` and `registerUrl` are where the game's "Log in" and "Create an account" buttons send the member.
+
+A hub takes the same arguments, with the hub's id:
+
+```php
+echo $snippet->renderHub('hb_K3v9QwLm');
+```
+
+## Sites
+
+Games and hubs show only on the sites listed under **Integrations → Sites** in the Predoza client panel. Any other
+site shows a short Predoza notice in place of the game, and the client panel offers to add that site. Pages on
+`http://localhost` and `http://127.0.0.1` can show games while you build, without auto sign-in.
+
+## Consent
+
+Your consent banner covers Predoza: name Predoza's analytics and session recording in the banner and in your privacy
+policy. When a visitor refuses, call `window.Predoza.setConsent(false)` (and `setConsent(true)` if they accept later).
+When the answer is known before the page loads, add `data-consent="denied"` to the element instead.
 
 ## Check your setup
 
