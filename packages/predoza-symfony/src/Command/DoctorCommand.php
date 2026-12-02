@@ -13,7 +13,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Routing\RequestContext;
 
-#[AsCommand(name: 'predoza:doctor', description: 'Checks the Predoza host sign-in setup')]
+#[AsCommand(name: 'predoza:doctor', description: 'Checks the Predoza auto sign-in setup')]
 class DoctorCommand extends Command
 {
     public function __construct(
@@ -39,7 +39,7 @@ class DoctorCommand extends Command
         $handoffUrl = $input->getOption('handoff-url');
         $report = (new Doctor($this->hostSignIn))->run($pageOrigin, is_string($handoffUrl) ? $handoffUrl : null);
 
-        $output->writeln(['Predoza host sign-in · predoza/predoza-symfony', '', ...$report->lines(), '', $report->summary()]);
+        $output->writeln(['Predoza auto sign-in · predoza/predoza-symfony', '', ...$report->lines(), '', $report->summary()]);
 
         return $report->passed() ? Command::SUCCESS : Command::FAILURE;
     }

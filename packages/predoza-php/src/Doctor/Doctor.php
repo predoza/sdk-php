@@ -10,7 +10,7 @@ use Predoza\HostSignIn\HostSignIn;
 use RuntimeException;
 
 /**
- * Checks a site's host sign-in setup from its own server, before any member plays: the site key, Predoza's view of
+ * Checks a site's auto sign-in setup from its own server, before any member plays: the site key, Predoza's view of
  * it (a check ticket that signs nobody in), the clock, and optionally the page origin and the handoff route.
  */
 class Doctor

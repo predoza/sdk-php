@@ -12,7 +12,7 @@ class DoctorCommand extends Command
 {
     protected $signature = 'predoza:doctor {--handoff-url= : Your handoff route\'s full URL, to call it as a browser would}';
 
-    protected $description = 'Checks the Predoza host sign-in setup';
+    protected $description = 'Checks the Predoza auto sign-in setup';
 
     public function handle(HostSignIn $hostSignIn): int
     {
@@ -22,7 +22,7 @@ class DoctorCommand extends Command
         $handoffUrl = $this->option('handoff-url');
         $report = (new Doctor($hostSignIn))->run($pageOrigin, is_string($handoffUrl) ? $handoffUrl : null);
 
-        $this->line(implode("\n", ['Predoza host sign-in · predoza/predoza-laravel', '', ...$report->lines(), '', $report->summary()]));
+        $this->line(implode("\n", ['Predoza auto sign-in · predoza/predoza-laravel', '', ...$report->lines(), '', $report->summary()]));
 
         return $report->passed() ? self::SUCCESS : self::FAILURE;
     }

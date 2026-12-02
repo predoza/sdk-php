@@ -8,7 +8,7 @@ use Psr\Clock\ClockInterface;
 use SensitiveParameter;
 
 /**
- * Everything your site needs for Predoza host sign-in, built from PREDOZA_SITE_KEY and your MemberDirectory.
+ * Everything your site needs for Predoza auto sign-in, built from PREDOZA_SITE_KEY and your MemberDirectory.
  *
  *     $hostSignIn = HostSignIn::create((string) getenv('PREDOZA_SITE_KEY'), new MyMembers());
  *     $result = $hostSignIn->handoff()->handle($input, $currentUser);

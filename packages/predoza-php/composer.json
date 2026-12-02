@@ -1,6 +1,6 @@
 {
     "name": "predoza/predoza-php",
-    "description": "Predoza host sign-in for PHP: sign your site's logged-in members in to embedded Predoza games",
+    "description": "Predoza auto sign-in for PHP: sign your site's logged-in members in to embedded Predoza games",
     "type": "library",
     "license": "MIT",
     "keywords": ["predoza", "sign-in", "sso", "embed", "games", "ed25519"],

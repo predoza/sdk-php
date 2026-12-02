@@ -17,7 +17,7 @@ final class SiteKeyTest extends TestCase
     public function testADamagedValueIsRefusedWithAHint(string $value): void
     {
         $this->expectException(InvalidSiteKey::class);
-        $this->expectExceptionMessageMatches('/Host sign-in page/');
+        $this->expectExceptionMessageMatches('/Auto sign-in page/');
 
         new SiteKey($value);
     }

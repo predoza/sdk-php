@@ -1,6 +1,6 @@
 {
     "name": "predoza/predoza-symfony",
-    "description": "Symfony bundle for Predoza host sign-in: the handoff route, a Twig function for embedded games and a doctor command",
+    "description": "Symfony bundle for Predoza auto sign-in: the handoff route, a Twig function for embedded games and a doctor command",
     "type": "symfony-bundle",
     "license": "MIT",
     "keywords": ["predoza", "symfony", "bundle", "sign-in", "sso", "embed", "games"],

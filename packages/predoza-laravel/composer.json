@@ -1,6 +1,6 @@
 {
     "name": "predoza/predoza-laravel",
-    "description": "Laravel package for Predoza host sign-in: the handoff route, a Blade component for embedded games and a doctor command",
+    "description": "Laravel package for Predoza auto sign-in: the handoff route, a Blade component for embedded games and a doctor command",
     "type": "library",
     "license": "MIT",
     "keywords": ["predoza", "laravel", "sign-in", "sso", "embed", "games"],

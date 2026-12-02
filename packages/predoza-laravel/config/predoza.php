@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
 
-    // PREDOZA_SITE_KEY from the Host sign-in page of the Predoza client panel
+    // PREDOZA_SITE_KEY from the Auto sign-in page of the Predoza client panel
     'site_key' => env('PREDOZA_SITE_KEY'),
 
     // your class implementing Predoza\HostSignIn\MemberDirectory, e.g. App\Predoza\Members::class

@@ -26,7 +26,7 @@ class PredozaServiceProvider extends ServiceProvider
             $members = config('predoza.members');
 
             if (!is_string($siteKey) || $siteKey === '') {
-                throw new RuntimeException('Set PREDOZA_SITE_KEY: create a site key on the Host sign-in page of the Predoza client panel');
+                throw new RuntimeException('Set PREDOZA_SITE_KEY: create a site key on the Auto sign-in page of the Predoza client panel');
             }
             if (!is_string($members) || !is_a($members, MemberDirectory::class, true)) {
                 throw new RuntimeException('Set predoza.members to your class implementing ' . MemberDirectory::class);

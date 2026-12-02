@@ -27,7 +27,7 @@ twice. Install the package for your framework; this repository is where all thre
 
 ## Getting started
 
-1. On the **Host sign-in** page of the Predoza client panel, turn host sign-in on and press **Create site key**.
+1. On the **Auto sign-in** page of the Predoza client panel, turn auto sign-in on and press **Create site key**.
    Copy the value into your server's environment as `PREDOZA_SITE_KEY`; it is shown only once.
 2. Install the package for your framework and follow its README.
 3. Run the package's doctor on your server to check the setup.

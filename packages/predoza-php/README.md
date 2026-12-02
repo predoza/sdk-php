@@ -29,7 +29,7 @@ composer require predoza/predoza-php
 
 ## Site key
 
-On the **Host sign-in** page of the Predoza client panel, turn host sign-in on and press **Create site key**. Copy the
+On the **Auto sign-in** page of the Predoza client panel, turn auto sign-in on and press **Create site key**. Copy the
 value into your server's environment as `PREDOZA_SITE_KEY`; it is shown only once.
 
 Creating a new key replaces the old one immediately.
@@ -184,7 +184,7 @@ PREDOZA_SITE_KEY=… vendor/bin/predoza-doctor --origin=https://www.example.com 
 ```
 
 ```
-Predoza host sign-in · predoza/predoza-php
+Predoza auto sign-in · predoza/predoza-php
 
  ✓ Site key       Xk3v9QmP2aLr7tYw · Predoza key p1
  ✓ Page origin    https://www.example.com

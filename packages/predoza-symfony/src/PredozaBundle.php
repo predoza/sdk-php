@@ -30,7 +30,7 @@ class PredozaBundle extends AbstractBundle
     {
         $definition->rootNode()
             ->children()
-                ->scalarNode('site_key')->isRequired()->cannotBeEmpty()->info('PREDOZA_SITE_KEY from your Host sign-in page')->end()
+                ->scalarNode('site_key')->isRequired()->cannotBeEmpty()->info('PREDOZA_SITE_KEY from your Auto sign-in page')->end()
                 ->scalarNode('member_directory')->isRequired()->cannotBeEmpty()->info('Service id of your MemberDirectory')->end()
                 ->scalarNode('login_url')->defaultNull()->info('Where "Log in" in the game sends the member: a path, a URL or a route name')->end()
                 ->scalarNode('register_url')->defaultNull()->info('Where "Create an account" in the game sends the member: a path, a URL or a route name')->end()

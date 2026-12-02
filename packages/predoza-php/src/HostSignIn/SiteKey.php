@@ -8,7 +8,7 @@ use LogicException;
 use SensitiveParameter;
 
 /**
- * The PREDOZA_SITE_KEY value from your Host sign-in page in the Predoza client panel:
+ * The PREDOZA_SITE_KEY value from your Auto sign-in page in the Predoza client panel:
  * "pzsk.{predoza key id}.{Predoza's public key}.{your site's private seed}". It never prints its private half.
  */
 class SiteKey
@@ -31,13 +31,13 @@ class SiteKey
         $parts = explode('.', trim($envValue));
 
         if (count($parts) !== 4 || $parts[0] !== self::PREFIX || !preg_match(self::PREDOZA_KID, $parts[1])) {
-            throw new InvalidSiteKey('PREDOZA_SITE_KEY is not a Predoza site key; copy it again from your Host sign-in page');
+            throw new InvalidSiteKey('PREDOZA_SITE_KEY is not a Predoza site key; copy it again from your Auto sign-in page');
         }
         $predozaPublicKey = Base64Url::decode($parts[2]);
         $seed = Base64Url::decode($parts[3]);
 
         if ($predozaPublicKey === null || strlen($predozaPublicKey) !== SODIUM_CRYPTO_BOX_PUBLICKEYBYTES || $seed === null || strlen($seed) !== SODIUM_CRYPTO_SIGN_SEEDBYTES) {
-            throw new InvalidSiteKey('PREDOZA_SITE_KEY is damaged; copy it again from your Host sign-in page');
+            throw new InvalidSiteKey('PREDOZA_SITE_KEY is damaged; copy it again from your Auto sign-in page');
         }
         $keyPair = sodium_crypto_sign_seed_keypair($seed);
         $this->predozaKid = $parts[1];

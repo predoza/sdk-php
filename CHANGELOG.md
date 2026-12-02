@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2026-12-02
+
+- Messages, doctor output and docs name the client panel's **Auto sign-in** page and say "auto sign-in" instead of
+  "host sign-in", as the panel does. No code or protocol changes.
+
 ## 1.1.0 - 2026-11-24
 
 Predoza now calls every embeddable a game, on the wire too. This release follows it and is a breaking change on
