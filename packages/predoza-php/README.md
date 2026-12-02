@@ -72,7 +72,7 @@ class Members implements MemberDirectory
 
 | Parameter | Description |
 |---|---|
-| `id` | Required. The member's id on your site: 1–64 letters, digits, `_` or `-`. |
+| `id` | Required. The member's id on your site: 1-64 letters, digits, `_` or `-`. |
 | `nickname` | The name shown in the game. |
 | `locale` | The member's language, e.g. `pl` or `pt_BR`. |
 | `confirmedEmail` | The member's email address, only once your site has confirmed it. |
