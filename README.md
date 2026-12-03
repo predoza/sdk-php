@@ -32,8 +32,8 @@ twice. Install the package for your framework; this repository is where all thre
 2. Install the package for your framework and follow its README.
 3. Run the package's doctor on your server to check the setup.
 
-A coding assistant can do steps 2 and 3 for you with the [Predoza skill](https://github.com/predoza/skills): press
-**Set up with AI** in the client panel and paste its line into your assistant.
+A coding assistant can do steps 2 and 3 for you: press **Set up with AI** in the client panel and paste its line into
+your assistant. The setup page it links holds the steps and guides for every SDK.
 
 ## Development
 
